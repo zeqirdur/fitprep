@@ -33,6 +33,12 @@ class MongoStore implements Store {
 			}
 			return { recipes, profiles };
 		});
+		// If the connection fails (e.g. wrong password), forget this store so the next request retries.
+		this.ready.catch((err) => {
+			console.error('[FitPrep] MongoDB-Verbindung fehlgeschlagen:', err?.message ?? err);
+			store = undefined;
+			client.close().catch(() => {});
+		});
 	}
 
 	async listRecipes(uid: string) {
