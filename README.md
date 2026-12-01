@@ -34,10 +34,10 @@ npm install
 cp .env.example .env   # MongoDB-Link eintragen (ohne .env läuft ein temporärer Speicher)
 npm run dev
 ```
-Tests: `npm run test` · Typen: `npm run check`
+Voraussetzung: Node.js 22.17 oder neuer. Tests: `npm run test` · Typen: `npm run check`
 
 ## Technik
-SvelteKit 2 (Svelte 5), TypeScript, MongoDB Atlas, Vitest, Netlify. Kein Login: jeder Browser erhält eine anonyme ID (Cookie).
+SvelteKit 3 (Svelte 5), TypeScript, MongoDB Atlas, Vitest, Netlify. Kein Login: jeder Browser erhält eine anonyme ID (Cookie).
 Der Plan wird regelbasiert berechnet (`src/lib/plan.ts`), ohne KI.
 
 ## KI-Einsatz
