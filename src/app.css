@@ -1,0 +1,196 @@
+/* FitPrep design tokens – derived from the Figma mockup (see docs/mockup/DESIGN.md) */
+:root {
+	--color-primary: #1e7a55;
+	--color-primary-light: #e3f1ea;
+	--color-primary-dark: #145c3f;
+	--color-training: #d9630f;
+	--color-training-light: #fdebdd;
+	--color-text: #1b1f1d;
+	--color-text-muted: #5d6560;
+	--color-bg: #f5f6f3;
+	--color-border: #e2e5e0;
+	--color-error: #b42318;
+	--color-error-light: #fdecea;
+	--color-white: #ffffff;
+
+	--radius-card: 12px;
+	--radius-button: 12px;
+	--radius-chip: 999px;
+	--space-page: 20px;
+	--nav-height: 72px;
+
+	--font: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+	--fs-title: 24px;
+	--fs-section: 17px;
+	--fs-label: 16px;
+	--fs-body: 15px;
+	--fs-small: 13px;
+	--fs-tab: 11px;
+}
+
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}
+
+html,
+body {
+	margin: 0;
+	padding: 0;
+}
+
+body {
+	font-family: var(--font);
+	font-size: var(--fs-body);
+	color: var(--color-text);
+	background: #e9ebe7;
+	-webkit-font-smoothing: antialiased;
+}
+
+a {
+	color: var(--color-primary);
+}
+
+h1,
+h2,
+h3,
+p {
+	margin: 0;
+}
+
+.title {
+	font-size: var(--fs-title);
+	font-weight: 700;
+	line-height: 1.2;
+}
+
+.section-title {
+	font-size: var(--fs-section);
+	font-weight: 600;
+	margin: 24px 0 10px;
+}
+
+.small {
+	font-size: var(--fs-small);
+	color: var(--color-text-muted);
+}
+
+.card {
+	background: var(--color-white);
+	border: 1px solid var(--color-border);
+	border-radius: var(--radius-card);
+	padding: 14px 16px;
+}
+
+.stack {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+}
+
+.row {
+	display: flex;
+	gap: 8px;
+	flex-wrap: wrap;
+}
+
+/* Buttons */
+.btn {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 100%;
+	min-height: 52px;
+	padding: 0 16px;
+	border-radius: var(--radius-button);
+	font: inherit;
+	font-size: var(--fs-label);
+	font-weight: 600;
+	text-decoration: none;
+	cursor: pointer;
+	border: 1.5px solid var(--color-primary);
+	transition: filter 0.15s;
+}
+.btn:hover {
+	filter: brightness(0.95);
+}
+.btn:disabled {
+	opacity: 0.5;
+	cursor: not-allowed;
+}
+.btn-primary {
+	background: var(--color-primary);
+	color: var(--color-white);
+}
+.btn-secondary {
+	background: var(--color-white);
+	color: var(--color-primary);
+}
+.btn-danger {
+	background: var(--color-white);
+	color: var(--color-error);
+	border-color: var(--color-error);
+}
+.btn-row {
+	display: flex;
+	gap: 10px;
+}
+
+/* Form fields */
+.field {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+	margin-bottom: 14px;
+}
+.field label,
+.field legend {
+	font-size: var(--fs-small);
+	color: var(--color-text-muted);
+	padding: 0;
+}
+.field fieldset {
+	border: 0;
+	margin: 0;
+	padding: 0;
+}
+.input {
+	width: 100%;
+	min-height: 48px;
+	padding: 12px 14px;
+	font: inherit;
+	color: var(--color-text);
+	background: var(--color-white);
+	border: 1px solid var(--color-border);
+	border-radius: 10px;
+}
+textarea.input {
+	min-height: 110px;
+	resize: vertical;
+}
+.input:focus,
+.btn:focus-visible {
+	outline: 2px solid var(--color-primary);
+	outline-offset: 1px;
+}
+.input[aria-invalid='true'] {
+	border-color: var(--color-error);
+}
+.error-text {
+	color: var(--color-error);
+	font-size: var(--fs-small);
+}
+.hint {
+	font-size: var(--fs-small);
+	color: var(--color-text-muted);
+}
+
+.visually-hidden {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip: rect(0 0 0 0);
+	white-space: nowrap;
+}
