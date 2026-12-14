@@ -2,7 +2,7 @@
 
 - **Code Testperson:** TPx
 - **Datum:**
-- **Version Prototyp:** `v0.1-evaluation` (https://fitprep-zeqirdur.netlify.app)
+- **Version Prototyp:** `b521ad2` (Branch `evaluation-v0.1`) (https://fitprep-zeqirdur.netlify.app)
 - **Gerät:** Smartphone / Laptop
 - **Profil (anonym):** Sport ja/nein · kocht selbst ja/nein · nutzt Fitness-/Ernährungs-Apps ja/nein
 

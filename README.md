@@ -42,7 +42,7 @@ Der Plan wird regelbasiert berechnet (`src/lib/plan.ts`), ohne KI.
 
 ## Usability-Test (Woche 14)
 Testplan, Testaufgaben, Leitfaden und Protokollvorlagen: [`docs/evaluation/`](docs/evaluation/testplan.md).
-Getestete Version: Git-Tag `v0.1-evaluation`.
+Getestete Version: Commit `b521ad2` (Branch `evaluation-v0.1`).
 
 ## KI-Einsatz
 Siehe `docs/ki-einsatz.md` (wird für die Schlussabgabe zu Kapitel 6 ausgebaut).

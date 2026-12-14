@@ -3,7 +3,7 @@
 Grundlage für README Kapitel 3.5 «Validate». Vorlage gemäss Übung «Usability Evaluation» (Woche 14).
 
 ## Getestete Version
-- **Git-Tag:** `v0.1-evaluation` (Commit `b521ad2`)
+- **Commit:** `b521ad2` (Branch [`evaluation-v0.1`](https://github.com/zeqirdur/fitprep/tree/evaluation-v0.1), eingefroren)
 - **App:** https://fitprep-zeqirdur.netlify.app (Stand des Tags)
 - _Nach dem Test ergänzen: In Netlify unter «Deploys» den verwendeten Deploy öffnen und den **Permalink** (eindeutige URL dieses Deploys) hier und im README eintragen._
 
