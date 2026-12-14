@@ -40,5 +40,9 @@ Voraussetzung: Node.js 22.17 oder neuer. Tests: `npm run test` · Typen: `npm ru
 SvelteKit 3 (Svelte 5), TypeScript, MongoDB Atlas, Vitest, Netlify. Kein Login: jeder Browser erhält eine anonyme ID (Cookie).
 Der Plan wird regelbasiert berechnet (`src/lib/plan.ts`), ohne KI.
 
+## Usability-Test (Woche 14)
+Testplan, Testaufgaben, Leitfaden und Protokollvorlagen: [`docs/evaluation/`](docs/evaluation/testplan.md).
+Getestete Version: Git-Tag `v0.1-evaluation`.
+
 ## KI-Einsatz
 Siehe `docs/ki-einsatz.md` (wird für die Schlussabgabe zu Kapitel 6 ausgebaut).
