@@ -53,14 +53,14 @@ Der Plan wird regelbasiert berechnet (`src/lib/plan.ts`), ohne KI.
 - **Aufgaben/Szenarien:** Ausgangslage «Kampfsportler:in, Muskelaufbau, Laktose, kocht gern vor» mit 4 Pflicht- und 2 Zusatzaufgaben: [`docs/evaluation/testaufgaben.md`](docs/evaluation/testaufgaben.md).
 - **Kennzahlen & Beobachtungen:**
   - Pflichtaufgaben A1–A4: **8 von 8 gelöst (100 %)**, ohne Hilfe.
-  - Zusatzaufgabe A5 (Einkaufsliste): **0 von 2 gelöst**. A6 (Trainingstag ändern): 2 von 2.
+  - Zusatzaufgabe A5 (Einkaufsliste): **1 von 2 gelöst** (TP1 erst nach Ausblenden der Netlify-Einblendung). A6 (Trainingstag ändern): 2 von 2.
   - Einfachheit (TP1): A1 = 5, A2 = 6, A3 = 4, A4 = 5, A5 = 4, A6 = 7. Am langsamsten war A3 «Mahlzeit festhalten» (3 min).
-  - Qualitativ: Einrichten «klar und übersichtlich»; Mein Plan nach dem Abhaken «leicht zu viele Daten»; auf dem Handy überdeckt eine Netlify-Einblendung die Navigation (Tab «Einkauf» nicht antippbar); die Einkaufsliste wird für «noch in Arbeit» gehalten.
+  - Qualitativ: Einrichten «klar und übersichtlich»; Mein Plan nach dem Abhaken «leicht zu viele Daten»; auf dem Handy überdeckt eine Netlify-Einblendung die Navigation (Tab «Einkauf» erst nach «Ausblenden» antippbar); die Einkaufsliste wird für «noch in Arbeit» gehalten.
 - **Nachweise:**
   - Protokolle: [`TP1`](docs/evaluation/protokolle/TP1.md) (inkl. [ausgefülltes Formular](docs/evaluation/protokolle/TP1_Protokoll_ausgefuellt.pdf)), [`TP2`](docs/evaluation/protokolle/TP2.md)
   - Auswertung mit Issue Map und Schweregraden: [`docs/evaluation/auswertung.md`](docs/evaluation/auswertung.md)
   - Testplan: [`docs/evaluation/testplan.md`](docs/evaluation/testplan.md)
-- **Zusammenfassung der Resultate:** Der Hauptworkflow und das Erfassen eigener Rezepte funktionieren: Beide Testpersonen haben alle Pflichtaufgaben ohne Hilfe gelöst. Das grösste Problem ist die Einkaufsliste, die niemand gefunden bzw. als fertig erkannt hat (auf dem Handy zusätzlich verdeckt). Gewünscht werden freie Einträge (z. B. Proteinshake) und das Erfassen von spontanem Training.
+- **Zusammenfassung der Resultate:** Der Hauptworkflow und das Erfassen eigener Rezepte funktionieren: Beide Testpersonen haben alle Pflichtaufgaben ohne Hilfe gelöst. Das grösste Problem ist die Einkaufsliste: Eine Testperson fand sie erst nach dem Wegklicken einer Netlify-Einblendung, die andere hielt sie für unfertig. Gewünscht werden freie Einträge (z. B. Proteinshake) und das Erfassen von spontanem Training.
 - **Abgeleitete Verbesserungen (priorisiert):**
   1. Navigation auf dem Handy freihalten (Netlify-Einblendung) – blockiert ganze Bereiche.
   2. Einkaufsliste fertigstellen und auffindbar machen (abhaken, kein Zwischenstand-Hinweis, Link aus «Mein Plan»).

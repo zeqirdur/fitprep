@@ -11,17 +11,19 @@ n = 2. Bei TP2 wurden nur Erfolg/Misserfolg erhoben (schriftliche Rückmeldung),
 | A2 Kalorienziel Trainingstag | 2/2 | 1 min | 6 |
 | A3 Mittagessen festhalten | 2/2 | 3 min | 4 |
 | A4 Eigenes Rezept | 2/2 | – | 5 |
-| A5 Gemüse für die Woche (Zusatz) | **0/2** | – | 4 |
+| A5 Gemüse für die Woche (Zusatz) | **1/2** ¹ | – | 4 |
 | A6 Montag als Trainingstag (Zusatz) | 2/2 | 2 min | 7 |
 
-**Pflichtaufgaben A1–A4: 8 von 8 gelöst (100 %).** Zusatzaufgabe A5 wurde von keiner Testperson gelöst.
+**Pflichtaufgaben A1–A4: 8 von 8 gelöst (100 %).** Zusatzaufgabe A5 hat nur TP1 gelöst, und erst nachdem die Netlify-Einblendung ausgeblendet war.
+
+¹ TP1: im Formular zuerst «nein», gelöst nach Ausblenden der Netlify-Einblendung (Nachtrag im Protokoll).
 
 ## Issue Map (nach Arbeitsschritt)
 Schweregrad nach Nielsen: 0 = kein Problem · 1 = kosmetisch · 2 = klein · 3 = gross · 4 = Katastrophe
 
 | Nr. | Ort (Arbeitsschritt / Screen) | Problem | Ursache (vermutet) | Empfehlung | Aufgabe | Schweregrad | Testperson(en) | Entscheid |
 |---|---|---|---|---|---|---|---|---|
-| I1 | Navigation unten, Smartphone | Ein Hinweis «powered by Netlify» unten rechts überdeckt die Navigation; der Tab «Einkauf» lässt sich nicht antippen. | Einblendung von Netlify liegt über der App | Einblendung in Netlify deaktivieren; Navigation auf dem Handy prüfen | A5 | 3 | TP1 | Ändern (hoch) |
+| I1 | Navigation unten, Smartphone | Ein Hinweis «powered by Netlify» unten rechts überdeckt die Navigation; der Tab «Einkauf» lässt sich erst antippen, nachdem man die Einblendung über «Ausblenden» wegklickt. | Einblendung von Netlify liegt über der App; das Ausblenden ist nicht offensichtlich | Einblendung in Netlify deaktivieren bzw. Navigation so platzieren, dass nichts sie überdeckt | A5 | 2 | TP1 | Ändern (hoch, da einfach) |
 | I2 | Einkaufsliste | Die Einkaufsliste wird nicht gefunden bzw. als «noch nicht vorhanden / in Arbeit» wahrgenommen. | Hinweis «Zwischenstand: Artikel abhaken folgt …» auf der Seite; daneben zwei Tabs mit «In Arbeit»; zusätzlich I1 | Einkaufsliste fertigstellen (abhaken), Zwischenstand-Hinweis entfernen, Zugang auch direkt aus «Mein Plan» | A5 | 3 | TP1, TP2 | Ändern (hoch) |
 | I3 | Mein Plan | Nach dem Abhaken «leicht zu viele Daten»; langsamste Pflichtaufgabe (3 min, Einfachheit 4). | Viele Zahlen gleichzeitig (Kalorien, Makros, 4 Karten mit kcal/min/Schwierigkeit) | Übersicht entschlacken, nach dem Abhaken kurz bestätigen (z. B. «+680 kcal») | A3 | 2 | TP1 | Ändern (tief) |
 | I4 | Einkaufsliste (Konzept) | TP1 findet die Einkaufsliste «überflüssig». | Einzelmeinung; Nutzen evtl. erst beim echten Einkauf sichtbar | Weiter beobachten, keine Änderung allein deshalb | A5 | 1 | TP1 | Nichts ändern |
@@ -38,7 +40,7 @@ Schweregrad nach Nielsen: 0 = kein Problem · 1 = kosmetisch · 2 = klein · 3 =
 - Trainingstage ändern über das Profil: Einfachheit 7, «mega praktisch und guter Überblick».
 
 ## Zusammenfassung
-Der Hauptworkflow (Einrichten → Plan → Mahlzeit festhalten) und das Erfassen eigener Rezepte funktionieren: Beide Testpersonen haben alle Pflichtaufgaben ohne Hilfe gelöst. Das grösste Problem ist die Einkaufsliste: Sie wurde von niemandem gefunden bzw. für unfertig gehalten, auf dem Handy war sie zusätzlich von einer Netlify-Einblendung verdeckt. Die Testpersonen wünschen sich mehr Flexibilität beim Erfassen (freie Einträge, spontanes Training).
+Der Hauptworkflow (Einrichten → Plan → Mahlzeit festhalten) und das Erfassen eigener Rezepte funktionieren: Beide Testpersonen haben alle Pflichtaufgaben ohne Hilfe gelöst. Das grösste Problem ist die Einkaufsliste: Nur eine Testperson hat sie gefunden, und erst nachdem eine Netlify-Einblendung auf dem Handy weggeklickt war; die andere hielt sie für unfertig. Die Testpersonen wünschen sich mehr Flexibilität beim Erfassen (freie Einträge, spontanes Training).
 
 ## Abgeleitete Verbesserungen (priorisiert)
 1. **Navigation auf dem Handy freihalten** (I1) – einfach umzusetzen, blockiert sonst ganze Bereiche.

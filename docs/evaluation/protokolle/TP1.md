@@ -22,5 +22,8 @@ Die Einträge sind unverändert aus dem Formular übernommen. Leere Felder wurde
 ## Weitere Notizen (wörtlich)
 > alles im ganzen sehr benutzerfreundlich, zeigt klare Überblicke was man einnehmen muss. beim handy wenn man auf Seite zugreift, ist es mühsam auf unten rechts powered by netflify steht und ich nicht auf einkaufsliste klicken kann.
 
+## Nachtrag Testleiter (17.12.2026)
+TP1 konnte A5 doch noch lösen, nachdem die Netlify-Einblendung unten rechts über «Ausblenden» weggeklickt wurde. Im Formular steht noch «nein», weil es während des Tests ausgefüllt wurde.
+
 ## Feedback Grid / Abschlussinterview
 Nicht ausgefüllt.
