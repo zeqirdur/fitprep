@@ -20,19 +20,18 @@ export const load: PageServerLoad = async ({ locals }) => {
 };
 
 export const actions: Actions = {
-	/** Checks an item off the list or puts it back. */
+	/**
+	 * Sets one item to bought / not bought. The desired state is sent (not "toggle"),
+	 * and the database update is atomic, so quick consecutive clicks cannot overwrite each other.
+	 */
 	toggle: async ({ request, locals }) => {
-		const key = String((await request.formData()).get('key') ?? '');
+		const form = await request.formData();
+		const key = String(form.get('key') ?? '');
+		const checked = form.get('checked') === 'true';
 		const profile = await requireProfile(locals.uid);
-		const valid = new Set((await shoppingListFor(profile)).flatMap((g) => g.items.map(shoppingKey)));
-		if (!valid.has(key)) return fail(400, { message: 'Dieser Artikel ist nicht (mehr) auf der Liste.' });
-		// Keep only keys of the current list, so old entries do not pile up.
-		const checked = new Set((profile.shoppingChecked ?? []).filter((k) => valid.has(k)));
-		if (checked.has(key)) checked.delete(key);
-		else checked.add(key);
-		profile.shoppingChecked = [...checked];
-		profile.updatedAt = new Date();
-		await db().saveProfile(profile);
+		const valid = (await shoppingListFor(profile)).some((g) => g.items.some((i) => shoppingKey(i) === key));
+		if (!valid) return fail(400, { message: 'Dieser Artikel ist nicht (mehr) auf der Liste.' });
+		await db().setShoppingChecked(locals.uid, key, checked);
 		return { toggled: true };
 	},
 	/** Unchecks all items (e.g. for the next shopping trip). */

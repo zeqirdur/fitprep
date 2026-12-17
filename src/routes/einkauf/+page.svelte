@@ -8,9 +8,10 @@
 
 	let { data, form } = $props();
 
-	// Optimistic state: the checkbox changes immediately, the server confirms afterwards.
-	let pending = $state<Record<string, boolean>>({});
-	const isChecked = (item: { key: string; checked: boolean }) => pending[item.key] ?? item.checked;
+	// Local state: a click changes the checkbox immediately. The page is not reloaded after each click,
+	// so quick consecutive clicks stay smooth. Only on an error the server state is loaded again.
+	let local = $state<Record<string, boolean>>({});
+	const isChecked = (item: { key: string; checked: boolean }) => local[item.key] ?? item.checked;
 
 	const items = $derived(data.groups.flatMap((g) => g.items));
 	const total = $derived(items.length);
@@ -47,14 +48,17 @@
 						method="POST"
 						action="?/toggle"
 						use:enhance={() => {
-							pending[item.key] = !checked;
-							return async ({ update }) => {
-								await update({ reset: false });
-								delete pending[item.key];
+							local[item.key] = !checked;
+							return async ({ result, update }) => {
+								if (result.type !== 'success') {
+									delete local[item.key];
+									await update();
+								}
 							};
 						}}
 					>
 						<input type="hidden" name="key" value={item.key} />
+						<input type="hidden" name="checked" value={String(!checked)} />
 						<button
 							class="card item"
 							class:checked
@@ -72,7 +76,15 @@
 	{/each}
 
 	{#if done > 0}
-		<form method="POST" action="?/zuruecksetzen" use:enhance class="reset">
+		<form
+			method="POST"
+			action="?/zuruecksetzen"
+			class="reset"
+			use:enhance={() => async ({ update }) => {
+				local = {};
+				await update();
+			}}
+		>
 			<button class="btn btn-secondary">Alle Häkchen entfernen</button>
 		</form>
 	{/if}

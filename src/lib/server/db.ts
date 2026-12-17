@@ -17,6 +17,8 @@ export interface Store {
 	getProfile(uid: string): Promise<Profile | null>;
 	saveProfile(profile: Profile): Promise<void>;
 	deleteProfile(uid: string): Promise<void>;
+	/** Atomically checks or unchecks one shopping list item (safe for quick consecutive clicks). */
+	setShoppingChecked(uid: string, key: string, checked: boolean): Promise<void>;
 }
 
 // ---------- MongoDB ----------
@@ -81,6 +83,16 @@ class MongoStore implements Store {
 		const { profiles } = await this.ready;
 		await profiles.deleteOne({ _id: uid });
 	}
+	async setShoppingChecked(uid: string, key: string, checked: boolean) {
+		const { profiles } = await this.ready;
+		const now = new Date();
+		await profiles.updateOne(
+			{ _id: uid },
+			checked
+				? { $addToSet: { shoppingChecked: key }, $set: { updatedAt: now } }
+				: { $pull: { shoppingChecked: key }, $set: { updatedAt: now } }
+		);
+	}
 }
 
 // ---------- In-memory (development only) ----------
@@ -122,6 +134,15 @@ class MemoryStore implements Store {
 	}
 	async deleteProfile(uid: string) {
 		this.profiles.delete(uid);
+	}
+	async setShoppingChecked(uid: string, key: string, checked: boolean) {
+		const p = this.profiles.get(uid);
+		if (!p) return;
+		const set = new Set(p.shoppingChecked ?? []);
+		if (checked) set.add(key);
+		else set.delete(key);
+		p.shoppingChecked = [...set];
+		p.updatedAt = new Date();
 	}
 }
 
