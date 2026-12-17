@@ -76,6 +76,8 @@ export interface Profile extends ProfileInput {
 	_id: string;
 	targets: Targets;
 	plan: PlanDay[];
+	/** Keys (see shoppingKey) of shopping list items already bought; reset with every new plan. */
+	shoppingChecked?: string[];
 	createdAt: Date;
 	updatedAt: Date;
 }

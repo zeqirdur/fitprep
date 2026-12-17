@@ -1,6 +1,7 @@
 import { fail } from '@sveltejs/kit';
 import { db } from '#lib/server/db.ts';
-import { requireProfile } from '#lib/server/profile.ts';
+import { requireProfile, shoppingListFor } from '#lib/server/profile.ts';
+import { shoppingKey } from '#lib/ingredients.ts';
 import { weekdayIndex } from '#lib/plan.ts';
 import type { Recipe } from '#lib/types.ts';
 import type { Actions, PageServerLoad } from './$types';
@@ -18,13 +19,17 @@ export const load: PageServerLoad = async ({ locals, url }) => {
 	);
 	const byId = Object.fromEntries(recipes.map((r) => [r._id, r]));
 
+	const shoppingKeys = (await shoppingListFor(profile)).flatMap((g) => g.items.map(shoppingKey));
+	const checked = new Set(profile.shoppingChecked ?? []);
+
 	return {
 		today,
 		selected,
 		cookingStyle: profile.cookingStyle,
 		days: profile.plan.map((d) => ({ day: d.day, training: d.training })),
 		day,
-		recipes: byId
+		recipes: byId,
+		shopping: { total: shoppingKeys.length, open: shoppingKeys.filter((k) => !checked.has(k)).length }
 	};
 };
 

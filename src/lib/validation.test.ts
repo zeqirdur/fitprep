@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { parseProfileForm, parseRecipeForm } from './validation.ts';
+import { SEED_RECIPES } from './data/recipes.ts';
+import { parseProfileForm, parseRecipeForm, recipeToFormValues } from './validation.ts';
 
 const fd = (entries: [string, string][]) => {
 	const f = new FormData();
@@ -62,5 +63,20 @@ describe('parseRecipeForm', () => {
 	it('erkennt Nährwerte, die nicht zu den Kalorien passen', () => {
 		const { errors } = parseRecipeForm(fd(valid.map(([k, v]) => [k, k === 'kcal' ? '1500' : v])));
 		expect(errors.macros).toMatch(/passt nicht/);
+	});
+});
+
+describe('recipeToFormValues', () => {
+	it('füllt das Formular so, dass das Rezept unverändert wieder eingelesen wird', () => {
+		for (const recipe of SEED_RECIPES) {
+			const form = new FormData();
+			for (const [k, v] of Object.entries(recipeToFormValues(recipe))) if (v) form.set(k, v);
+			const { data, errors } = parseRecipeForm(form);
+			expect(errors).toEqual({});
+			expect(data!.ingredients.map(({ name, amount, unit }) => ({ name, amount, unit }))).toEqual(
+				recipe.ingredients.map(({ name, amount, unit }) => ({ name, amount, unit }))
+			);
+			expect(data).toMatchObject({ name: recipe.name, kcal: recipe.kcal, steps: recipe.steps, vegetarian: recipe.vegetarian });
+		}
 	});
 });

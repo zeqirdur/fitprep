@@ -20,6 +20,17 @@ export function parseIngredientLine(line: string): Ingredient | null {
 	return { name: name || text, amount, unit: unit ?? '', category: 'Sonstiges' };
 }
 
+/** Turns an ingredient back into an editable text line, e.g. "150 g Pouletbrust" (inverse of parseIngredientLine). */
+export function formatIngredientLine(ing: Ingredient): string {
+	const amount = ing.amount === null ? '' : ing.amount === 0.5 ? '½' : String(ing.amount).replace('.', ',');
+	return [amount, ing.unit, ing.name].filter(Boolean).join(' ');
+}
+
+/** Stable key of a shopping list entry, used to remember which items are checked off. */
+export function shoppingKey(item: { name: string; unit: string }): string {
+	return `${item.name.trim().toLowerCase()}|${item.unit}`;
+}
+
 export interface ShoppingItem {
 	name: string;
 	amount: number | null;
@@ -32,7 +43,7 @@ export function buildShoppingList(recipes: Recipe[]): { category: string; items:
 	const map = new Map<string, ShoppingItem>();
 	for (const recipe of recipes) {
 		for (const ing of recipe.ingredients) {
-			const key = `${ing.name.toLowerCase()}|${ing.unit}`;
+			const key = shoppingKey(ing);
 			const existing = map.get(key);
 			if (existing) {
 				existing.amount =

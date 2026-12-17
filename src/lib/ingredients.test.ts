@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { buildShoppingList, parseIngredientLine } from './ingredients.ts';
+import { buildShoppingList, formatIngredientLine, parseIngredientLine, shoppingKey } from './ingredients.ts';
 import { SEED_RECIPES } from './data/recipes.ts';
 
 describe('parseIngredientLine', () => {
@@ -25,5 +25,22 @@ describe('buildShoppingList', () => {
 	});
 	it('liefert eine leere Liste ohne Rezepte', () => {
 		expect(buildShoppingList([])).toEqual([]);
+	});
+});
+
+describe('formatIngredientLine', () => {
+	it('ergibt wieder eine Zeile, die gleich eingelesen wird', () => {
+		for (const line of ['150 g Pouletbrust', '1,5 dl Milch', '2 Eier', 'Salz', '½ Zitrone']) {
+			const parsed = parseIngredientLine(line)!;
+			expect(formatIngredientLine(parsed)).toBe(line);
+			expect(parseIngredientLine(formatIngredientLine(parsed))).toEqual(parsed);
+		}
+	});
+});
+
+describe('shoppingKey', () => {
+	it('ignoriert Gross-/Kleinschreibung und Leerzeichen, unterscheidet Einheiten', () => {
+		expect(shoppingKey({ name: ' Reis', unit: 'g' })).toBe(shoppingKey({ name: 'reis', unit: 'g' }));
+		expect(shoppingKey({ name: 'Milch', unit: 'dl' })).not.toBe(shoppingKey({ name: 'Milch', unit: 'ml' }));
 	});
 });

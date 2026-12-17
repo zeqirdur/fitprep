@@ -2,7 +2,8 @@
 import { redirect } from '@sveltejs/kit';
 import { db } from '#lib/server/db.ts';
 import { generatePlan } from '#lib/plan.ts';
-import type { Profile, ProfileInput } from '#lib/types.ts';
+import type { Profile, ProfileInput, Recipe } from '#lib/types.ts';
+import { buildShoppingList } from '#lib/ingredients.ts';
 
 /** Loads the profile or redirects to the welcome page if none exists yet. */
 export async function requireProfile(uid: string): Promise<Profile> {
@@ -23,9 +24,20 @@ export async function saveProfileWithPlan(uid: string, input: ProfileInput): Pro
 		_id: uid,
 		targets,
 		plan,
+		shoppingChecked: [],
 		createdAt: existing?.createdAt ?? now,
 		updatedAt: now
 	};
 	await store.saveProfile(profile);
 	return profile;
+}
+
+/** Shopping list for the whole weekly plan (each planned meal counts as one portion). */
+export async function shoppingListFor(profile: Profile) {
+	const store = db();
+	const ids = profile.plan.flatMap((d) => d.meals.map((m) => m.recipeId));
+	const found = await Promise.all([...new Set(ids)].map((id) => store.getRecipe(id)));
+	const byId = new Map(found.filter((r): r is Recipe => r !== null).map((r) => [r._id, r]));
+	const recipes = ids.map((id) => byId.get(id)).filter((r): r is Recipe => r !== undefined);
+	return buildShoppingList(recipes);
 }

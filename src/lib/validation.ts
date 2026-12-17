@@ -23,7 +23,8 @@ import {
 	sexLabel,
 	sportLabel
 } from '#lib/labels.ts';
-import { parseIngredientLine } from '#lib/ingredients.ts';
+import { formatIngredientLine, parseIngredientLine } from '#lib/ingredients.ts';
+import type { Recipe } from '#lib/types.ts';
 
 export type FieldErrors = Record<string, string>;
 
@@ -161,5 +162,28 @@ export function parseRecipeForm(form: FormData): { data?: RecipeInput; errors: F
 			kcal: kcal!, protein: protein!, carbs: carbs!, fat: fat!, vegetarian: form.get('vegetarian') === 'on',
 			ingredients, steps
 		}
+	};
+}
+
+/** Text values of a submitted form, sent back after a validation error so nothing has to be typed again. */
+export function formValues(form: FormData): Record<string, string> {
+	return Object.fromEntries([...form.entries()].filter(([, v]) => typeof v === 'string') as [string, string][]);
+}
+
+/** Pre-fills the recipe form with an existing recipe (same field names as parseRecipeForm reads). */
+export function recipeToFormValues(r: Recipe): Record<string, string> {
+	return {
+		name: r.name,
+		mealType: r.mealType,
+		cuisine: r.cuisine,
+		durationMin: String(r.durationMin),
+		difficulty: r.difficulty,
+		kcal: String(r.kcal),
+		protein: String(r.protein),
+		carbs: String(r.carbs),
+		fat: String(r.fat),
+		vegetarian: r.vegetarian ? 'on' : '',
+		ingredients: r.ingredients.map(formatIngredientLine).join('\n'),
+		steps: r.steps.join('\n')
 	};
 }

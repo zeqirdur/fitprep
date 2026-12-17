@@ -10,6 +10,8 @@ export interface Store {
 	listRecipes(uid: string): Promise<Recipe[]>;
 	getRecipe(id: string): Promise<Recipe | null>;
 	insertRecipe(recipe: Recipe): Promise<void>;
+	/** Replaces an own recipe; returns false if it does not exist or belongs to someone else. */
+	updateRecipe(recipe: Recipe, uid: string): Promise<boolean>;
 	deleteRecipe(id: string, uid: string): Promise<boolean>;
 	deleteRecipesOf(uid: string): Promise<void>;
 	getProfile(uid: string): Promise<Profile | null>;
@@ -53,6 +55,11 @@ class MongoStore implements Store {
 		const { recipes } = await this.ready;
 		await recipes.insertOne(recipe);
 	}
+	async updateRecipe(recipe: Recipe, uid: string) {
+		const { recipes } = await this.ready;
+		const result = await recipes.replaceOne({ _id: recipe._id, ownerId: uid }, recipe);
+		return result.matchedCount === 1;
+	}
 	async deleteRecipe(id: string, uid: string) {
 		const { recipes } = await this.ready;
 		const result = await recipes.deleteOne({ _id: id, ownerId: uid });
@@ -91,6 +98,12 @@ class MemoryStore implements Store {
 	}
 	async insertRecipe(recipe: Recipe) {
 		this.recipes.set(recipe._id, structuredClone(recipe));
+	}
+	async updateRecipe(recipe: Recipe, uid: string) {
+		const r = this.recipes.get(recipe._id);
+		if (!r || r.ownerId !== uid) return false;
+		this.recipes.set(recipe._id, structuredClone(recipe));
+		return true;
 	}
 	async deleteRecipe(id: string, uid: string) {
 		const r = this.recipes.get(id);

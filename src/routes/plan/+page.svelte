@@ -70,6 +70,19 @@
 	{/each}
 </div>
 
+{#if data.shopping.total > 0}
+	<a class="card shopping" href="/einkauf">
+		<span class="icon" aria-hidden="true"><Icon name="list-check" /></span>
+		<span class="text">
+			<strong>Einkaufsliste für die Woche</strong>
+			<span class="small">
+				{data.shopping.open === 0 ? 'Alles eingekauft ✓' : `${data.shopping.open} von ${data.shopping.total} Artikeln offen`}
+			</span>
+		</span>
+		<Icon name="chevron-right" size={18} />
+	</a>
+{/if}
+
 <style>
 	.profile {
 		color: var(--color-text);
@@ -135,6 +148,26 @@
 	.tag.green {
 		background: var(--color-primary-light);
 		color: var(--color-primary-dark);
+	}
+	.shopping {
+		display: flex;
+		align-items: center;
+		gap: 14px;
+		margin-top: 16px;
+		color: inherit;
+		text-decoration: none;
+		background: var(--color-primary-light);
+		border-color: var(--color-primary);
+	}
+	.shopping .icon {
+		color: var(--color-primary-dark);
+		display: grid;
+	}
+	.shopping .text {
+		flex: 1;
+		display: flex;
+		flex-direction: column;
+		gap: 2px;
 	}
 	.eaten {
 		gap: 10px;
