@@ -25,5 +25,10 @@ Die Einträge sind unverändert aus dem Formular übernommen. Leere Felder wurde
 ## Nachtrag Testleiter (17.12.2026)
 TP1 konnte A5 doch noch lösen, nachdem die Netlify-Einblendung unten rechts über «Ausblenden» weggeklickt wurde. Im Formular steht noch «nein», weil es während des Tests ausgefüllt wurde.
 
+## Mündliche Rückmeldung (vom Testleiter notiert, am 17.12.2026 ins Repo übertragen)
+- Die Idee der App wurde sehr positiv aufgenommen («mega gefeiert»), die App als sehr praktisch empfunden.
+- Übersicht insgesamt gut, Bedienungsfreundlichkeit gut.
+- Gestaltung: sieht sauber und professionell aus.
+
 ## Feedback Grid / Abschlussinterview
 Nicht ausgefüllt.

@@ -3,7 +3,7 @@
 - **Code Testperson:** TP2 (Mitstudent:in Wirtschaftsinformatik, ZHAW)
 - **Datum:** 16.12.2026, ca. 15:30, Kleinklasse Prototyping
 - **Version Prototyp:** Commit `b521ad2` (Branch `evaluation-v0.1`), https://fitprep-zeqirdur.netlify.app
-- **Form:** Schriftliche Rückmeldung der Testperson nach dem Test (unten wörtlich). Zeiten und Einfachheits-Werte wurden nicht erhoben.
+- **Form:** Schriftliche Rückmeldung der Testperson nach dem Test (unten wörtlich) und mündliche Rückmeldung. Zeiten wurden nicht erhoben. Einfachheits-Werte laut Testleiter «relativ ähnlich, fast identisch» zu TP1; Einzelwerte wurden nicht notiert und sind deshalb nicht aufgeführt.
 - Die Testperson hat sich in ihrem Text selbst als «TP1» bezeichnet. Weil TP1 bereits vergeben ist, wird sie hier als **TP2** geführt.
 
 ## Ergebnis pro Aufgabe (aus der Rückmeldung abgeleitet)
@@ -25,3 +25,8 @@
 > **Verbesserungsvorschläge / neue Ideen:**
 > - Eigene Einträge ausserhalb des Plans: Es wäre hilfreich, wenn man Kalorien und Protein selbst erfassen könnte, zum Beispiel für einen Proteinshake oder einen Döner unterwegs.
 > - Zusätzliches Training erfassen: Wenn man spontan Sport macht, etwa Fussball mit Freunden oder Wandern, sollte man das eintragen können, und der Kalorienbedarf des Tages würde sich anpassen.
+
+## Mündliche Rückmeldung (vom Testleiter notiert, am 17.12.2026 ins Repo übertragen)
+- Die Idee der App wurde sehr positiv aufgenommen («mega gefeiert»), die App als sehr praktisch empfunden.
+- Übersicht insgesamt gut, Bedienungsfreundlichkeit gut.
+- Gestaltung: sieht sauber und professionell aus.
