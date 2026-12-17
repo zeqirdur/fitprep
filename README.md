@@ -340,7 +340,7 @@ Hierzu gehören zusätzliche Funktionen und technische Verbesserungen am Prototy
   - [`src/lib/server/db.ts`](src/lib/server/db.ts): `updateRecipe` (MongoDB `replaceOne` mit `ownerId`)
   - [`src/lib/validation.ts`](src/lib/validation.ts): `recipeToFormValues`, `formValues`; [`src/lib/ingredients.ts`](src/lib/ingredients.ts): `formatIngredientLine`; Tests in [`validation.test.ts`](src/lib/validation.test.ts) und [`ingredients.test.ts`](src/lib/ingredients.test.ts)
   - Commit `d0eca29` (`feat: eigene Rezepte bearbeiten`)
-- **Bezug zur Evaluation:** Nein. Die Funktion stammt aus der eigenen Planung (ein falsch erfasstes Rezept sollte man korrigieren können).
+- **Bezug zur Evaluation:** Nein. Eigene Idee: Ein falsch erfasstes Rezept sollte man korrigieren können, ohne es zu löschen. Umgesetzt mit KI-Unterstützung (siehe [Kapitel 6](#6-ki-deklaration)).
 
 ### 4.2 Weitere Erweiterungen
 _(folgt)_
