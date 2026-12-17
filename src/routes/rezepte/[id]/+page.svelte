@@ -23,6 +23,7 @@
 
 <article class="recipe">
 	{#if data.isNew}<Alert>Rezept gespeichert ✓</Alert>{/if}
+	{#if data.saved}<Alert>Änderungen gespeichert ✓</Alert>{/if}
 	{#if form?.message}<Alert type="error">{form.message}</Alert>{/if}
 
 	<p class="small">{mealLabel[r.mealType]} · {cuisineLabel[r.cuisine]}{data.own ? ' · Eigenes Rezept' : ''}</p>
@@ -60,9 +61,12 @@
 			</form>
 		{/if}
 	{:else if data.own}
-		<form method="POST" action="?/loeschen" onsubmit={confirmDelete} use:enhance>
-			<button class="btn btn-danger">Rezept löschen</button>
-		</form>
+		<div class="stack own-actions">
+			<a class="btn btn-primary" href={`/rezepte/${r._id}/bearbeiten`}>Rezept bearbeiten</a>
+			<form method="POST" action="?/loeschen" onsubmit={confirmDelete} use:enhance>
+				<button class="btn btn-danger">Rezept löschen</button>
+			</form>
+		</div>
 	{/if}
 </div>
 
@@ -132,6 +136,9 @@
 		flex-direction: column;
 		gap: 6px;
 		line-height: 1.45;
+	}
+	.own-actions {
+		gap: 10px;
 	}
 	.bottom {
 		margin-top: auto;

@@ -27,7 +27,8 @@ export const load: PageServerLoad = async ({ params, locals, url }) => {
 		own: recipe.ownerId === locals.uid,
 		ctx,
 		done,
-		isNew: url.searchParams.has('neu')
+		isNew: url.searchParams.has('neu'),
+		saved: url.searchParams.has('gespeichert')
 	};
 };
 
