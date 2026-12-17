@@ -244,7 +244,7 @@ Das Projekt folgte den Phasen aus dem Unterricht: Understand & Define (Problemra
     - Bei Meal Prep wiederholen sich Mittag- und Abendessen in Blöcken (Mo–Mi, Do–Fr, Sa–So)
   - **Plausibilitätsprüfung im Rezeptformular:** Nährwerte, die nicht zu den Kalorien passen (Abweichung über 35 %), werden mit einer verständlichen Meldung abgelehnt.
   - **Vereinfachungen:**
-    - Beispielrezepte statt einer grossen Lebensmitteldatenbank
+    - Beispielrezepte statt einer grossen Lebensmitteldatenbank. Die Nährwerte (kcal, Protein, Kohlenhydrate, Fett) der Beispielrezepte sind **geschätzte Richtwerte**, nicht aus einer Nährwert-Datenbank berechnet
     - Bild-Platzhalter statt Fotos (aus Urheberrechtsgründen)
     - «Zuhause» und «Fortschritt» sind im Zwischenstand Platzhalter, siehe [Kapitel 4](#4-erweiterungen-optional)
 
@@ -325,7 +325,7 @@ Die folgende Deklaration ist verpflichtend und beschreibt den Einsatz von KI im 
 ### 6.1 KI-Tools
 - **Eingesetzte Tools:** **Claude** (Anthropic), Modell **Claude Opus 5.5**, in der Claude-App (claude.ai) als Agent mit eigener Cloud-Arbeitsumgebung. Darin konnte der Agent Code schreiben und ausführen, Tests laufen lassen, die App im Browser prüfen und auf das GitHub-Repository pushen (GitHub-Verbindung). Keine KI-Funktionen in Figma (kein Figma Make). In der App selbst wird keine KI eingesetzt. _[ergänzen, falls weitere Tools wie GitHub Copilot genutzt wurden]_
 - **Zweck & Umfang:**
-  - **Ideenfindung und Skizzieren:** Recherche-Unterstützung und Quellenprüfung, Ausformulierung und Layout der Abgaben. Proto-Personas und User Journey Map wurden von der KI entworfen und von mir angepasst.
+  - **Ideenfindung und Skizzieren:** Recherche-Unterstützung und Quellenprüfung, Ausformulierung und Layout der Abgaben. Proto-Personas und User Journey Map wurden gemeinsam mit der KI erarbeitet: Entwurf durch die KI auf Basis meiner Angaben und der Aufgabenstellung, von mir durchgesehen.
   - **Mockup:** KI-Vorlage für Layout, Styleguide und Beispielinhalte, Schritt-für-Schritt-Anleitung für Figma, Texte der Dokumentation, Flowcharts (Mermaid).
   - **Code:** Die App wurde im Wesentlichen von der KI programmiert:
     - Struktur, Seiten und Komponenten
@@ -367,7 +367,7 @@ Die folgende Deklaration ist verpflichtend und beschreibt den Einsatz von KI im 
   - Verbindung von Claude mit GitHub für Lese- und Schreibzugriff auf das Repository
 - **Prüfung & Überarbeitung:**
   - **Automatisch:** Typprüfung (`npm run check`) und Unit-Tests (`npm run test`) bei jedem Schritt. Der Agent hat die App zusätzlich im Browser durchgeklickt und Screenshots geprüft.
-  - **Selbst:** Ich habe die online laufende App getestet (privates Fenster, Fragebogen bis Plan, Datenbank-Einträge in MongoDB Atlas kontrolliert) und die Ergebnisse mit den Vorgaben und Folien abgeglichen.
+  - **Selbst:** Ich habe die online laufende App getestet (privates Fenster, Fragebogen bis Plan) und die Ergebnisse mit den Vorgaben und Folien abgeglichen.
   - **Urheberrecht:** keine kopierten Rezepte oder fremden Bilder. Icons und Schrift mit Lizenz (siehe Anhang).
   - **Quellen:** Recherche-Quellen in der Ideenfindung wurden überprüft und verlinkt.
 
@@ -379,7 +379,7 @@ _[Von Duran in eigenen Worten zu schreiben. Leitfragen: Wo hat die KI am meisten
 - **Quellen:**
   - **Tabler Icons** (Icon-Pfade in [`Icon.svelte`](src/lib/components/Icon.svelte)): https://tabler.io/icons, MIT-Lizenz
   - **Inter** (Schrift, eingebunden über Google Fonts): https://fonts.google.com/specimen/Inter, SIL Open Font License 1.1
-  - **Rezepte:** eigene, einfache Beispielrezepte (Texte mit KI-Unterstützung erstellt, keine Übernahme fremder Rezepte); keine Fotos
+  - **Rezepte:** eigene, einfache Beispielrezepte (Texte mit KI-Unterstützung erstellt, keine Übernahme fremder Rezepte); Nährwerte sind geschätzte Richtwerte; keine Fotos
   - **Recherche-Quellen** (BASPO, menuCH, App-Beschreibungen): siehe [Problemraum-Analyse](docs/artefakte/01_Ideenfindung_Problemraum-Analyse.pdf)
   - **Kalorienformel:** Mifflin, M. D. et al. (1990): A new predictive equation for resting energy expenditure in healthy individuals. *American Journal of Clinical Nutrition* 51(2), 241–247
 - **Testskript & Materialien:**
