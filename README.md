@@ -234,6 +234,7 @@ Das Projekt folgte den Phasen aus dem Unterricht: Understand & Define (Problemra
     - `recipes`: 29 eigene Beispielrezepte (werden bei leerer Datenbank automatisch geladen) plus eigene Rezepte mit `ownerId`
     - `profiles`: Antworten aus dem Fragebogen, berechnete Kalorienziele, Wochenplan mit Erledigt-Status
   - Zugriff nur serverseitig über [`src/lib/server/db.ts`](src/lib/server/db.ts).
+  - Am 17.12.2026 im Atlas Data Explorer geprüft: Die Datenbank `fitprep` enthält die Collections `profiles` und `recipes` ([Nachweis](docs/evaluation/nachweise/atlas-datenbank-fitprep.png)).
   - Die Verbindung (`MONGODB_URI`) ist als Umgebungsvariable in Netlify bzw. lokal in `.env` hinterlegt und **nicht im Repository** ([`src/env.ts`](src/env.ts), [`.env.example`](.env.example)).
   - Ohne `MONGODB_URI` nutzt der Entwicklungsserver einen temporären Speicher im Arbeitsspeicher.
   - Die Nutzer-Zuordnung erfolgt über eine anonyme ID im Cookie `uid` ([`src/hooks.server.ts`](src/hooks.server.ts)).
@@ -361,6 +362,7 @@ Die folgende Deklaration ist verpflichtend und beschreibt den Einsatz von KI im 
     - Verbindungsfehler zur Datenbank: über die Logs analysiert, Passwort neu gesetzt
     - Nachträge zu den Testprotokollen
     - die Netlify-Einblendung selbst geprüft und mit dem Dozenten abgeklärt
+    - die Datenbank in MongoDB Atlas selbst kontrolliert (Collections `profiles` und `recipes` vorhanden)
 - **Prompt-Vorgehen & Kontext:**
   - Aufgaben habe ich als Ziel mit Kontext formuliert, z. B. «Übung 11: Hauptworkflow, Übersicht, Erfassen, MongoDB, deployen – bis heute 23:59».
   - Als Kontext dienten die eigenen Abgaben (Ideenfindung, Skizzen, Figma-Screens als PNG), die Aufgabenstellungen und Folien.
