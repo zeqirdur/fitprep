@@ -1,6 +1,8 @@
 # Auswertung Usability-Test
 
-Grundlage: [`protokolle/TP1.md`](protokolle/TP1.md), [`protokolle/TP2.md`](protokolle/TP2.md). Getestet am 16.12.2026, Version `b521ad2`.
+Grundlage: [`protokolle/TP1.md`](protokolle/TP1.md), [`protokolle/TP2.md`](protokolle/TP2.md). Getestet am 16.12.2026 (ca. 15:30), Version `b521ad2`.
+
+> **Hinweis zum Zeitablauf:** Die Protokolle und Notizen entstanden am Testtag (16.12.2026; das ausgefüllte Formular trägt laut Metadaten das Änderungsdatum 16.12.2026, 15:55). Weil am selben Tag eine Prüfung stattfand, wurden sie erst am 17.12.2026 ins Repository übertragen und ausgewertet. Daher stammen die zugehörigen Commits vom 17.12.
 
 ## Kennzahlen
 n = 2. Zeit und Einfachheit wurden nur bei TP1 als Zahlen notiert. Die Einfachheit bei TP2 war laut Testleiter «relativ ähnlich, fast identisch» zu TP1 (keine Einzelwerte notiert).
@@ -54,4 +56,4 @@ Der Hauptworkflow (Einrichten → Plan → Mahlzeit festhalten) und das Erfassen
 Ja. Der Kern – persönlicher Plan aus dem Fragebogen, Mahlzeiten abhaken, eigene Rezepte – wurde verstanden und positiv bewertet. Die Rückmeldungen verschieben den Fokus leicht: Neben dem Plan wollen Nutzer:innen auch erfassen, was sie *ausserhalb* des Plans essen und trainieren. Das ergänzt das Konzept, statt es zu ändern.
 
 ## Grenzen der Evaluation
-Nur zwei Testpersonen, beide Mitstudierende (nicht zwingend die Zielgruppe Sportler:innen); bei TP2 keine Zeitwerte und keine einzelnen Einfachheitswerte; Feedback Grid und Abschlussinterview wurden nicht ausgefüllt, mündliche Rückmeldungen wurden nachträglich aus Notizen übertragen. Die Ergebnisse sind deshalb Hinweise, keine gesicherten Aussagen.
+Nur zwei Testpersonen, beide Mitstudierende (nicht zwingend die Zielgruppe Sportler:innen); bei TP2 keine Zeitwerte und keine einzelnen Einfachheitswerte; Feedback Grid und Abschlussinterview wurden nicht ausgefüllt, mündliche Rückmeldungen wurden am Testtag notiert und am Folgetag übertragen. Die Ergebnisse sind deshalb Hinweise, keine gesicherten Aussagen.

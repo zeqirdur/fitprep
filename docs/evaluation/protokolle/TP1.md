@@ -5,7 +5,7 @@
 - **Version Prototyp:** Commit `b521ad2` (Branch `evaluation-v0.1`), https://fitprep-zeqirdur.netlify.app
 - **Gerät:** Smartphone (siehe Notiz)
 - **Profil:** nicht erhoben
-- **Original:** [`TP1_Protokoll_ausgefuellt.pdf`](TP1_Protokoll_ausgefuellt.pdf) (vom Testleiter ausgefülltes Formular, Seite 3)
+- **Original:** [`TP1_Protokoll_ausgefuellt.pdf`](TP1_Protokoll_ausgefuellt.pdf) (vom Testleiter während des Tests ausgefülltes Formular, Seite 3). Laut Datei-Metadaten zuletzt geändert am **16.12.2026 um 15:55**, also am Testtag; ins Repository hochgeladen am 17.12.2026.
 
 Die Einträge sind unverändert aus dem Formular übernommen. Leere Felder wurden nicht erfasst.
 
@@ -25,7 +25,8 @@ Die Einträge sind unverändert aus dem Formular übernommen. Leere Felder wurde
 ## Nachtrag Testleiter (17.12.2026)
 TP1 konnte A5 doch noch lösen, nachdem die Netlify-Einblendung unten rechts über «Ausblenden» weggeklickt wurde. Im Formular steht noch «nein», weil es während des Tests ausgefüllt wurde.
 
-## Mündliche Rückmeldung (vom Testleiter notiert, am 17.12.2026 ins Repo übertragen)
+## Mündliche Rückmeldung
+Vom Testleiter am 16.12.2026 während bzw. direkt nach dem Test notiert. Ins Repository übertragen am 17.12.2026, weil am 16.12. zusätzlich eine Prüfung stattfand.
 - Die Idee der App wurde sehr positiv aufgenommen («mega gefeiert»), die App als sehr praktisch empfunden.
 - Übersicht insgesamt gut, Bedienungsfreundlichkeit gut.
 - Gestaltung: sieht sauber und professionell aus.
