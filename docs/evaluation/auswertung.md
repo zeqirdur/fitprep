@@ -25,7 +25,7 @@ Schweregrad nach Nielsen: 0 = kein Problem · 1 = kosmetisch · 2 = klein · 3 =
 
 | Nr. | Ort (Arbeitsschritt / Screen) | Problem | Ursache (vermutet) | Empfehlung | Aufgabe | Schweregrad | Testperson(en) | Entscheid |
 |---|---|---|---|---|---|---|---|---|
-| I1 | Navigation unten, Smartphone | Ein Hinweis «powered by Netlify» unten rechts überdeckt die Navigation; der Tab «Einkauf» lässt sich erst antippen, nachdem man die Einblendung über «Ausblenden» wegklickt. | Einblendung von Netlify liegt über der App; das Ausblenden ist nicht offensichtlich | Einblendung in Netlify deaktivieren bzw. Navigation so platzieren, dass nichts sie überdeckt | A5 | 2 | TP1 | Ändern (hoch, da einfach) |
+| I1 | Navigation unten, Smartphone | Ein Hinweis «powered by Netlify» unten rechts überdeckt die Navigation; der Tab «Einkauf» lässt sich erst antippen, nachdem man die Einblendung über «Ausblenden» wegklickt. | Einblendung des Hosting-Anbieters Netlify, nicht Teil der App | Keine Änderung: Entfernen ist nach Abklärung nur mit einem kostenpflichtigen Netlify-Abo möglich; laut Rücksprache mit dem Dozenten unproblematisch, da sich die Einblendung ausblenden lässt. In einem echten Produkt: Hosting ohne Einblendung wählen. | A5 | 2 | TP1 | Nichts ändern (begründet) |
 | I2 | Einkaufsliste | Die Einkaufsliste wird nicht gefunden bzw. als «noch nicht vorhanden / in Arbeit» wahrgenommen. | Hinweis «Zwischenstand: Artikel abhaken folgt …» auf der Seite; daneben zwei Tabs mit «In Arbeit»; zusätzlich I1 | Einkaufsliste fertigstellen (abhaken), Zwischenstand-Hinweis entfernen, Zugang auch direkt aus «Mein Plan» | A5 | 3 | TP1, TP2 | Ändern (hoch) |
 | I3 | Mein Plan | Nach dem Abhaken «leicht zu viele Daten»; langsamste Pflichtaufgabe (3 min, Einfachheit 4). | Viele Zahlen gleichzeitig (Kalorien, Makros, 4 Karten mit kcal/min/Schwierigkeit) | Übersicht entschlacken, nach dem Abhaken kurz bestätigen (z. B. «+680 kcal») | A3 | 2 | TP1 | Ändern (tief) |
 | I4 | Einkaufsliste (Konzept) | TP1 findet die Einkaufsliste «überflüssig». | Einzelmeinung; Nutzen evtl. erst beim echten Einkauf sichtbar | Weiter beobachten, keine Änderung allein deshalb | A5 | 1 | TP1 | Nichts ändern |
@@ -46,11 +46,12 @@ Schweregrad nach Nielsen: 0 = kein Problem · 1 = kosmetisch · 2 = klein · 3 =
 Der Hauptworkflow (Einrichten → Plan → Mahlzeit festhalten) und das Erfassen eigener Rezepte funktionieren: Beide Testpersonen haben alle Pflichtaufgaben ohne Hilfe gelöst. Das grösste Problem ist die Einkaufsliste: Nur eine Testperson hat sie gefunden, und erst nachdem eine Netlify-Einblendung auf dem Handy weggeklickt war; die andere hielt sie für unfertig. Die Testpersonen wünschen sich mehr Flexibilität beim Erfassen (freie Einträge, spontanes Training).
 
 ## Abgeleitete Verbesserungen (priorisiert)
-1. **Navigation auf dem Handy freihalten** (I1) – einfach umzusetzen, blockiert sonst ganze Bereiche.
-2. **Einkaufsliste fertigstellen und auffindbar machen** (I2) – abhakbar, ohne Zwischenstand-Hinweis, Link aus «Mein Plan».
-3. **Freie Einträge** für Kalorien und Protein (R1) – macht die Tagesübersicht realistisch.
-4. **Spontanes Training** erfassen mit angepasstem Tagesziel (R2).
-5. **«Mein Plan» entschlacken** und Rückmeldung nach dem Abhaken (I3).
+1. **Einkaufsliste fertigstellen und auffindbar machen** (I2) – abhakbar, ohne Zwischenstand-Hinweis, Link aus «Mein Plan».
+2. **Freie Einträge** für Kalorien und Protein (R1) – macht die Tagesübersicht realistisch.
+3. **Spontanes Training** erfassen mit angepasstem Tagesziel (R2).
+4. **«Mein Plan» entschlacken** und Rückmeldung nach dem Abhaken (I3).
+
+Bewusst nicht umgesetzt: I1 (Netlify-Einblendung) – Einblendung des Hosting-Anbieters, nur mit kostenpflichtigem Abo entfernbar; nach Rücksprache mit dem Dozenten unproblematisch.
 
 ## Konzept: auf dem richtigen Weg?
 Ja. Der Kern – persönlicher Plan aus dem Fragebogen, Mahlzeiten abhaken, eigene Rezepte – wurde verstanden und positiv bewertet. Die Rückmeldungen verschieben den Fokus leicht: Neben dem Plan wollen Nutzer:innen auch erfassen, was sie *ausserhalb* des Plans essen und trainieren. Das ergänzt das Konzept, statt es zu ändern.

@@ -63,11 +63,12 @@ Der Plan wird regelbasiert berechnet (`src/lib/plan.ts`), ohne KI.
   - Zeitablauf: Protokolle und Notizen entstanden am Testtag (16.12.2026); übertragen und ausgewertet am 17.12.2026 (am Testtag fand zusätzlich eine Prüfung statt).
 - **Zusammenfassung der Resultate:** Der Hauptworkflow und das Erfassen eigener Rezepte funktionieren: Beide Testpersonen haben alle Pflichtaufgaben ohne Hilfe gelöst. Das grösste Problem ist die Einkaufsliste: Eine Testperson fand sie erst nach dem Wegklicken einer Netlify-Einblendung, die andere hielt sie für unfertig. Gewünscht werden freie Einträge (z. B. Proteinshake) und das Erfassen von spontanem Training.
 - **Abgeleitete Verbesserungen (priorisiert):**
-  1. Navigation auf dem Handy freihalten (Netlify-Einblendung) – blockiert ganze Bereiche.
-  2. Einkaufsliste fertigstellen und auffindbar machen (abhaken, kein Zwischenstand-Hinweis, Link aus «Mein Plan»).
-  3. Freie Einträge für Kalorien und Protein – macht «Heute gegessen» realistisch.
-  4. Spontanes Training erfassen, Tagesziel passt sich an.
-  5. «Mein Plan» entschlacken und Rückmeldung nach dem Abhaken.
+  1. Einkaufsliste fertigstellen und auffindbar machen (abhaken, kein Zwischenstand-Hinweis, Link aus «Mein Plan»).
+  2. Freie Einträge für Kalorien und Protein – macht «Heute gegessen» realistisch.
+  3. Spontanes Training erfassen, Tagesziel passt sich an.
+  4. «Mein Plan» entschlacken und Rückmeldung nach dem Abhaken.
+
+  Bewusst nicht umgesetzt: die Netlify-Einblendung auf dem Handy (Einblendung des Hosting-Anbieters, nur mit kostenpflichtigem Abo entfernbar, lässt sich ausblenden; nach Rücksprache mit dem Dozenten unproblematisch).
 
   Umgesetzte Verbesserungen werden in Kapitel 4 dokumentiert.
 
