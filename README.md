@@ -68,7 +68,7 @@ Der Plan wird regelbasiert berechnet (`src/lib/plan.ts`), ohne KI.
   3. Spontanes Training erfassen, Tagesziel passt sich an.
   4. «Mein Plan» entschlacken und Rückmeldung nach dem Abhaken.
 
-  Bewusst nicht umgesetzt: die Netlify-Einblendung auf dem Handy (Einblendung des Hosting-Anbieters, nur mit kostenpflichtigem Abo entfernbar, lässt sich ausblenden; nach Rücksprache mit dem Dozenten unproblematisch).
+  Bewusst nicht umgesetzt: die Netlify-Einblendung auf dem Handy. Sie stammt vom Hosting-Anbieter und ist im Free-Plan gesperrt, nur mit kostenpflichtigem Plan abschaltbar (selbst geprüft am 17.12.2026: [Screenshot](docs/evaluation/nachweise/netlify-badge-gesperrt.png); [Netlify-Doku](https://docs.netlify.com/manage/projects/powered-by-netlify-badge/)). Besucher können sie über «Hide this badge» ausblenden; nach Rücksprache mit dem Dozenten unproblematisch.
 
   Umgesetzte Verbesserungen werden in Kapitel 4 dokumentiert.
 
