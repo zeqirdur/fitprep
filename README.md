@@ -72,6 +72,11 @@ Das Projekt folgte den Phasen aus dem Unterricht: Understand & Define (Problemra
 ### 3.1 Understand & Define
 - **Zielgruppenverständnis:**
   - **Problemraum-Analyse** ([PDF](docs/artefakte/01_Ideenfindung_Problemraum-Analyse.pdf)): drei Problemräume (Ernährung passend zum Sport, Kochen im Alltag, Fortschritt und Motivation), Nutzer:innen mit Bedürfnissen und Herausforderungen, How-Might-We-Fragen.
+  - **How-Might-We-Fragen** (aus der Problemraum-Analyse):
+    - Wie könnten wir sportlich aktiven jungen Erwachsenen helfen, einen Ernährungsplan zu erhalten, der zu ihrem Ziel, ihrer Sportart und ihrem Geschmack passt?
+    - Wie könnten wir gesunde Ernährung planbar machen, egal ob jemand lieber vorkocht oder täglich frisch kocht?
+    - Wie könnten wir Nutzer:innen helfen, aus den Zutaten, die sie zuhause haben, ein passendes Gericht zu finden?
+    - Wie könnten wir Fortschritte bei Gewicht und Training so sichtbar machen, dass die Motivation erhalten bleibt?
   - **Recherche:** Statistiken (BASPO «Sport Schweiz 2026», menuCH) und Analyse bestehender Lösungen: Eat This Much, FOOBY, SuperCook, MyFitnessPal und Fddb mit Stärken und Schwächen.
   - **Proto-Personas** ([PDF, Kapitel 1](docs/artefakte/02_Skizzieren_Personas_Crazy8s_Journey.pdf)):
     - **Luca** (23, Student, Muskelaufbau, wenig Kocherfahrung)
@@ -85,7 +90,7 @@ Das Projekt folgte den Phasen aus dem Unterricht: Understand & Define (Problemra
   - Offene Fragen für die Nutzerforschung (z. B. «Überfordern Kalorien und Makros Einsteiger:innen?») wurden festgehalten und teilweise im Usability-Test geprüft ([3.5](#35-validate)).
 
 ### 3.2 Sketch
-- **Variantenüberblick:** In den Crazy 8s wurde der **Haupt-Flow in 8 Schritten** skizziert (Ziel wählen → Sport und Kochstil → Vorlieben und Erfahrung → Plan erstellen → Rezept ansehen → Rezept tauschen → Einkaufsliste → Fortschritt). Die Varianten entstanden auf Ebene der einzelnen Screens und über die Iterationen bis zum Mockup:
+- **Variantenüberblick:** In den Crazy 8s wurde der **Haupt-Flow in 8 Schritten** skizziert (laut Übung Woche 9 sind «8 Varianten desselben Features oder 8 Schritte innerhalb des Flows» möglich) (Ziel wählen → Sport und Kochstil → Vorlieben und Erfahrung → Plan erstellen → Rezept ansehen → Rezept tauschen → Einkaufsliste → Fortschritt). Die Varianten entstanden auf Ebene der einzelnen Screens und über die Iterationen bis zum Mockup:
 
   | Element | Crazy 8s | Ausgearbeitete Skizze | Figma-Mockup |
   |---|---|---|---|
