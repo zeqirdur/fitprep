@@ -1,7 +1,7 @@
 # Protokoll TP1
 
 - **Code Testperson:** TP1 (Mitstudent:in Wirtschaftsinformatik, ZHAW)
-- **Datum:** 16.12.2026, Kleinklasse Prototyping
+- **Datum:** 16.12.2026, ca. 15:30, Kleinklasse Prototyping
 - **Version Prototyp:** Commit `b521ad2` (Branch `evaluation-v0.1`), https://fitprep-zeqirdur.netlify.app
 - **Gerät:** Smartphone (siehe Notiz)
 - **Profil:** nicht erhoben

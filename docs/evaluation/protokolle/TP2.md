@@ -1,7 +1,7 @@
 # Protokoll TP2
 
 - **Code Testperson:** TP2 (Mitstudent:in Wirtschaftsinformatik, ZHAW)
-- **Datum:** 16.12.2026, Kleinklasse Prototyping
+- **Datum:** 16.12.2026, ca. 15:30, Kleinklasse Prototyping
 - **Version Prototyp:** Commit `b521ad2` (Branch `evaluation-v0.1`), https://fitprep-zeqirdur.netlify.app
 - **Form:** Schriftliche Rückmeldung der Testperson nach dem Test (unten wörtlich). Zeiten und Einfachheits-Werte wurden nicht erhoben.
 - Die Testperson hat sich in ihrem Text selbst als «TP1» bezeichnet. Weil TP1 bereits vergeben ist, wird sie hier als **TP2** geführt.

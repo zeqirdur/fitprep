@@ -48,7 +48,7 @@ Der Plan wird regelbasiert berechnet (`src/lib/plan.ts`), ohne KI.
   - F3: Können Nutzer:innen eine gegessene Mahlzeit festhalten?
   - F4: Können Nutzer:innen ein eigenes Rezept erfassen?
   - F5: Ist die Navigation klar (Wochentage, Einkaufsliste, Profil)?
-- **Vorgehen:** Moderierter Test vor Ort (Kleinklasse Prototyping, 16.12.2026), Thinking aloud, ca. 10 Minuten pro Person, Aufgaben schriftlich; Protokoll mit Beobachtungstabelle (Erfolg, Zeit, Einfachheit 1–7). Ablauf und Fragen: [`docs/evaluation/leitfaden.md`](docs/evaluation/leitfaden.md).
+- **Vorgehen:** Moderierter Test vor Ort (Kleinklasse Prototyping, 16.12.2026, ca. 15:30), Thinking aloud, ca. 10 Minuten pro Person, Aufgaben schriftlich; Protokoll mit Beobachtungstabelle (Erfolg, Zeit, Einfachheit 1–7). Ablauf und Fragen: [`docs/evaluation/leitfaden.md`](docs/evaluation/leitfaden.md).
 - **Stichprobe:** 2 Mitstudierende (Wirtschaftsinformatik, ZHAW), die den Prototyp vorher nicht kannten; anonymisiert als TP1 und TP2.
 - **Aufgaben/Szenarien:** Ausgangslage «Kampfsportler:in, Muskelaufbau, Laktose, kocht gern vor» mit 4 Pflicht- und 2 Zusatzaufgaben: [`docs/evaluation/testaufgaben.md`](docs/evaluation/testaufgaben.md).
 - **Kennzahlen & Beobachtungen:**
