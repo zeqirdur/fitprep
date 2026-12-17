@@ -46,7 +46,7 @@ Schweregrad nach Nielsen: 0 = kein Problem · 1 = kosmetisch · 2 = klein · 3 =
 Der Hauptworkflow (Einrichten → Plan → Mahlzeit festhalten) und das Erfassen eigener Rezepte funktionieren: Beide Testpersonen haben alle Pflichtaufgaben ohne Hilfe gelöst. Das grösste Problem ist die Einkaufsliste: Nur eine Testperson hat sie gefunden, und erst nachdem eine Netlify-Einblendung auf dem Handy weggeklickt war; die andere hielt sie für unfertig. Die Testpersonen wünschen sich mehr Flexibilität beim Erfassen (freie Einträge, spontanes Training).
 
 ## Abgeleitete Verbesserungen (priorisiert)
-1. **Einkaufsliste fertigstellen und auffindbar machen** (I2) – abhakbar, ohne Zwischenstand-Hinweis, Link aus «Mein Plan».
+1. **Einkaufsliste fertigstellen und auffindbar machen** (I2) – abhakbar, ohne Zwischenstand-Hinweis, Link aus «Mein Plan». **Umgesetzt am 17.12.2026**, siehe [README 4.1.1](../../README.md#411-einkaufsliste-zum-abhaken-erreichbar-aus-mein-plan).
 2. **Freie Einträge** für Kalorien und Protein (R1) – macht die Tagesübersicht realistisch.
 3. **Spontanes Training** erfassen mit angepasstem Tagesziel (R2).
 4. **«Mein Plan» entschlacken** und Rückmeldung nach dem Abhaken (I3).

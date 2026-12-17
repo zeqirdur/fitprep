@@ -166,7 +166,7 @@ Das Projekt folgte den Phasen aus dem Unterricht: Understand & Define (Problemra
   <img src="docs/artefakte/flow-hauptablauf.png" alt="Flowchart Hauptablauf: Fragebogen, Plan, Rezept, Tauschen" width="760">
 
   <img src="docs/artefakte/flow-navigation.png" alt="Flowchart Navigation mit fünf Tabs und Nebenabläufen" width="760">
-- **User Interface Design:** Wichtige Screens der umgesetzten App:
+- **User Interface Design:** Wichtige Screens der umgesetzten App (Stand des Usability-Tests, Version `evaluation-v0.1`; spätere Erweiterungen siehe [Kapitel 4](#4-erweiterungen-optional)):
 
   | Willkommen | Fragebogen | Validierung | Plan ist bereit | Mein Plan |
   |---|---|---|---|---|
@@ -290,18 +290,57 @@ Das Projekt folgte den Phasen aus dem Unterricht: Understand & Define (Problemra
 ## 4. Erweiterungen [Optional]
 Dokumentiert hier Erweiterungen über den Mindestumfang hinaus. Ordnet jede Erweiterung einem der beiden Unterkapitel zu und beschreibt sie einzeln.
 
-> **Stand 17.12.2026:** Die Erweiterungen werden umgesetzt und hier nach dem verbindlichen Schema dokumentiert. Geplant sind (abgeleitet aus der [Evaluation](#35-validate) bzw. dem Mockup):
-> - Einkaufsliste abhakbar und aus «Mein Plan» erreichbar (Issue I2)
-> - freie Einträge für Kalorien und Protein (R1)
-> - spontanes Training erfassen (R2)
-> - Fortschritt mit Gewichtsdiagramm
-> - «Was habe ich zuhause?»
-> - zweite Testrunde
+> **Stand 17.12.2026:** Weitere Erweiterungen sind in Arbeit und werden hier ergänzt: freie Einträge für Kalorien und Protein (R1), spontanes Training erfassen (R2), Fortschritt mit Gewichtsdiagramm, «Was habe ich zuhause?», zweite Testrunde.
 
 ### 4.1 Software-Erweiterungen
 Hierzu gehören zusätzliche Funktionen und technische Verbesserungen am Prototyp.
 
-_(folgt)_
+#### 4.1.1 Einkaufsliste zum Abhaken, erreichbar aus «Mein Plan»
+- **Beschreibung & Nutzen:** Die Einkaufsliste ist jetzt im Laden benutzbar: Jeder Artikel lässt sich mit einem Tipp abhaken (durchgestrichen) und wieder zurücknehmen. Oben zeigt ein Fortschrittsbalken «x von y Artikeln». Mit «Alle Häkchen entfernen» beginnt man den nächsten Einkauf. Der Stand wird gespeichert und bleibt auch nach dem Neuladen oder auf einem anderen Tab erhalten. In «Mein Plan» führt eine Karte «Einkaufsliste für die Woche · x von y Artikeln offen» direkt zur Liste. Den Hinweis «Zwischenstand» gibt es nicht mehr.
+- **Abgrenzung zum Mindestumfang:** Der Mindestumfang (Übung 11) verlangt eine Übersichtsseite mit Daten aus der Datenbank und eine Seite zum Erfassen oder Bearbeiten. Beides deckt «Mein Plan» bzw. «Rezept erfassen» ab. Die Einkaufsliste war bis zum Test nur eine Anzeige. Neu sind das Abhaken mit gespeichertem Zustand, der Fortschritt, das Zurücksetzen und der Zugang aus «Mein Plan».
+- **Umsetzung:**
+  - Im Profil wird neu die Liste der abgehakten Artikel gespeichert (`shoppingChecked`, Collection `profiles`). Ein Artikel wird über einen Schlüssel aus Name und Einheit erkannt.
+  - Bei einem neuen Wochenplan wird die Liste automatisch zurückgesetzt, weil sich die Zutaten ändern.
+  - Zwei Form Actions: `toggle` (abhaken bzw. zurücknehmen, nur für Artikel der aktuellen Liste) und `zuruecksetzen`. Mit `use:enhance` wechselt das Häkchen sofort, der Server bestätigt danach.
+  - Die Liste wird an einer Stelle berechnet und von der Einkaufsliste und von «Mein Plan» gemeinsam verwendet.
+- **Nachweise:**
+
+  | Vorher (getestete Version) | Nachher: Abhaken | Nachher: Link in «Mein Plan» |
+  |---|---|---|
+  | <img src="docs/screenshots/09-einkaufsliste.png" width="160"> | <img src="docs/screenshots/11-einkaufsliste-abhaken.png" width="160"> | <img src="docs/screenshots/12-plan-einkaufslink.png" width="160"> |
+  | Nur Anzeige, Hinweis «Zwischenstand» | 3 von 46 Artikeln abgehakt, Fortschrittsbalken | Karte unter den Mahlzeiten mit Anzahl offener Artikel |
+
+  Codestellen:
+  - [`src/routes/einkauf/+page.server.ts`](src/routes/einkauf/+page.server.ts): `load` sowie Actions `toggle` und `zuruecksetzen`
+  - [`src/routes/einkauf/+page.svelte`](src/routes/einkauf/+page.svelte): Liste mit Abhaken, Fortschritt, Zurücksetzen
+  - [`src/lib/server/profile.ts`](src/lib/server/profile.ts): `shoppingListFor` (gemeinsame Berechnung) und Zurücksetzen in `saveProfileWithPlan`
+  - [`src/lib/ingredients.ts`](src/lib/ingredients.ts): `shoppingKey`, Tests in [`ingredients.test.ts`](src/lib/ingredients.test.ts)
+  - [`src/routes/plan/+page.svelte`](src/routes/plan/+page.svelte) und [`+page.server.ts`](src/routes/plan/+page.server.ts): Karte «Einkaufsliste für die Woche»
+  - Commit `efdaa0e` (`feat: Einkaufsliste abhaken und Link von Mein Plan (Issue I2)`)
+- **Bezug zur Evaluation:** Ja. Issue **I2** (Schweregrad 3, Entscheid «Ändern (hoch)», [Auswertung](docs/evaluation/auswertung.md)): Beide Testpersonen fanden die Einkaufsliste nicht bzw. hielten sie für «noch in Arbeit» (Aufgabe A5). Umgesetzt wurden alle drei vorgeschlagenen Massnahmen: abhaken, Hinweis entfernen, Link aus «Mein Plan».
+
+#### 4.1.2 Eigene Rezepte bearbeiten
+- **Beschreibung & Nutzen:** Eigene Rezepte lassen sich nachträglich ändern, z. B. eine Zutat ergänzen oder die Nährwerte korrigieren. Bisher ging das nur durch Löschen und neu Erfassen. Dabei ging auch der Platz im Wochenplan verloren. Auf der Rezeptseite eines eigenen Rezepts gibt es neu den Button «Rezept bearbeiten». Das Formular ist mit den gespeicherten Werten ausgefüllt. Nach dem Speichern erscheint «Änderungen gespeichert ✓».
+- **Abgrenzung zum Mindestumfang:** Übung 11 verlangt eine Seite, auf der Daten «erfasst oder bearbeitet» werden. Das Erfassen («Neues Rezept») war schon umgesetzt. Das Bearbeiten ist zusätzlich. Damit sind für eigene Rezepte jetzt Erfassen, Anzeigen, Bearbeiten und Löschen möglich.
+- **Umsetzung:**
+  - Neue Seite `/rezepte/[id]/bearbeiten` mit `load` und Form Action. Nur eigene Rezepte sind bearbeitbar, Beispielrezepte und fremde Rezepte ergeben «nicht gefunden» (serverseitig geprüft, auch in der Datenbankabfrage über `ownerId`).
+  - Die ID bleibt gleich, deshalb bleibt das Rezept im Wochenplan erhalten.
+  - Das Formular ist jetzt eine gemeinsame Komponente `RecipeForm` für «Neues Rezept» und «Rezept bearbeiten». Validierung und Fehlermeldungen sind gleich wie beim Erfassen.
+  - Die Zutaten werden für das Formular wieder in Textzeilen umgewandelt («150 g Pouletbrust»). Ein Test prüft mit allen 29 Beispielrezepten, dass dabei nichts verloren geht.
+- **Nachweise:**
+
+  | Formular mit gespeicherten Werten | Nach dem Speichern |
+  |---|---|
+  | <img src="docs/screenshots/13-rezept-bearbeiten.png" width="160"> | <img src="docs/screenshots/14-rezept-gespeichert.png" width="160"> |
+  | Alle Felder vorausgefüllt | Name, kcal und Zutat «80 g Beeren» geändert; Buttons «Rezept bearbeiten» und «Rezept löschen» |
+
+  Codestellen:
+  - [`src/routes/rezepte/[id]/bearbeiten/+page.server.ts`](src/routes/rezepte/[id]/bearbeiten/+page.server.ts): `ownRecipe` (Berechtigung), `load`, Action `default`
+  - [`src/lib/components/RecipeForm.svelte`](src/lib/components/RecipeForm.svelte): gemeinsames Formular
+  - [`src/lib/server/db.ts`](src/lib/server/db.ts): `updateRecipe` (MongoDB `replaceOne` mit `ownerId`)
+  - [`src/lib/validation.ts`](src/lib/validation.ts): `recipeToFormValues`, `formValues`; [`src/lib/ingredients.ts`](src/lib/ingredients.ts): `formatIngredientLine`; Tests in [`validation.test.ts`](src/lib/validation.test.ts) und [`ingredients.test.ts`](src/lib/ingredients.test.ts)
+  - Commit `d0eca29` (`feat: eigene Rezepte bearbeiten`)
+- **Bezug zur Evaluation:** Nein. Die Funktion stammt aus der eigenen Planung (ein falsch erfasstes Rezept sollte man korrigieren können).
 
 ### 4.2 Weitere Erweiterungen
 _(folgt)_
