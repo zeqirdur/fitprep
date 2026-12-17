@@ -234,7 +234,7 @@ Das Projekt folgte den Phasen aus dem Unterricht: Understand & Define (Problemra
     - `recipes`: 29 eigene Beispielrezepte (werden bei leerer Datenbank automatisch geladen) plus eigene Rezepte mit `ownerId`
     - `profiles`: Antworten aus dem Fragebogen, berechnete Kalorienziele, Wochenplan mit Erledigt-Status
   - Zugriff nur serverseitig über [`src/lib/server/db.ts`](src/lib/server/db.ts).
-  - Am 17.12.2026 im Atlas Data Explorer geprüft: Die Datenbank `fitprep` enthält die Collections `profiles` und `recipes` ([Nachweis](docs/evaluation/nachweise/atlas-datenbank-fitprep.png)).
+  - Im Atlas Data Explorer geprüft (erneut am 17.12.2026 mit Screenshot): Die Datenbank `fitprep` enthält die Collections `profiles` und `recipes` ([Nachweis](docs/evaluation/nachweise/atlas-datenbank-fitprep.png)).
   - Die Verbindung (`MONGODB_URI`) ist als Umgebungsvariable in Netlify bzw. lokal in `.env` hinterlegt und **nicht im Repository** ([`src/env.ts`](src/env.ts), [`.env.example`](.env.example)).
   - Ohne `MONGODB_URI` nutzt der Entwicklungsserver einen temporären Speicher im Arbeitsspeicher.
   - Die Nutzer-Zuordnung erfolgt über eine anonyme ID im Cookie `uid` ([`src/hooks.server.ts`](src/hooks.server.ts)).
@@ -301,7 +301,8 @@ Hierzu gehören zusätzliche Funktionen und technische Verbesserungen am Prototy
 - **Umsetzung:**
   - Im Profil wird neu die Liste der abgehakten Artikel gespeichert (`shoppingChecked`, Collection `profiles`). Ein Artikel wird über einen Schlüssel aus Name und Einheit erkannt.
   - Bei einem neuen Wochenplan wird die Liste automatisch zurückgesetzt, weil sich die Zutaten ändern.
-  - Zwei Form Actions: `toggle` (abhaken bzw. zurücknehmen, nur für Artikel der aktuellen Liste) und `zuruecksetzen`. Mit `use:enhance` wechselt das Häkchen sofort, der Server bestätigt danach.
+  - Zwei Form Actions: `toggle` (abhaken bzw. zurücknehmen, nur für Artikel der aktuellen Liste) und `zuruecksetzen`. Mit `use:enhance` wechselt das Häkchen sofort im Browser. Die Seite wird nicht nach jedem Klick neu geladen, nur bei einem Fehler.
+  - Die Datenbank wird atomar geändert (MongoDB `$addToSet` / `$pull`, Funktion `setShoppingChecked`). So gehen auch bei schnellem Abhaken mehrerer Artikel keine Klicks verloren. Anlass war eine Verzögerung, die mir beim eigenen Test online auffiel.
   - Die Liste wird an einer Stelle berechnet und von der Einkaufsliste und von «Mein Plan» gemeinsam verwendet.
 - **Nachweise:**
 
@@ -313,6 +314,7 @@ Hierzu gehören zusätzliche Funktionen und technische Verbesserungen am Prototy
   Codestellen:
   - [`src/routes/einkauf/+page.server.ts`](src/routes/einkauf/+page.server.ts): `load` sowie Actions `toggle` und `zuruecksetzen`
   - [`src/routes/einkauf/+page.svelte`](src/routes/einkauf/+page.svelte): Liste mit Abhaken, Fortschritt, Zurücksetzen
+  - [`src/lib/server/db.ts`](src/lib/server/db.ts): `setShoppingChecked`
   - [`src/lib/server/profile.ts`](src/lib/server/profile.ts): `shoppingListFor` (gemeinsame Berechnung) und Zurücksetzen in `saveProfileWithPlan`
   - [`src/lib/ingredients.ts`](src/lib/ingredients.ts): `shoppingKey`, Tests in [`ingredients.test.ts`](src/lib/ingredients.test.ts)
   - [`src/routes/plan/+page.svelte`](src/routes/plan/+page.svelte) und [`+page.server.ts`](src/routes/plan/+page.server.ts): Karte «Einkaufsliste für die Woche»
@@ -413,7 +415,7 @@ Die folgende Deklaration ist verpflichtend und beschreibt den Einsatz von KI im 
   - Verbindung von Claude mit GitHub für Lese- und Schreibzugriff auf das Repository
 - **Prüfung & Überarbeitung:**
   - **Automatisch:** Typprüfung (`npm run check`) und Unit-Tests (`npm run test`) bei jedem Schritt. Der Agent hat die App zusätzlich im Browser durchgeklickt und Screenshots geprüft.
-  - **Selbst:** Ich habe die online laufende App getestet (privates Fenster, Fragebogen bis Plan) und die Ergebnisse mit den Vorgaben und Folien abgeglichen.
+  - **Selbst:** Ich habe die online laufende App getestet (privates Fenster, Fragebogen bis Plan, Datenbank-Einträge in MongoDB Atlas kontrolliert; am 17.12.2026 nochmals geprüft und mit Screenshot belegt) und die Ergebnisse mit den Vorgaben und Folien abgeglichen.
   - **Urheberrecht:** keine kopierten Rezepte oder fremden Bilder. Icons und Schrift mit Lizenz (siehe Anhang).
   - **Quellen:** Recherche-Quellen in der Ideenfindung wurden überprüft und verlinkt.
 
