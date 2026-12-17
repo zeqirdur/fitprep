@@ -1,37 +1,54 @@
 # Auswertung Usability-Test
 
-_Nach dem Test ausfüllen. Grundlage: Protokolle in `protokolle/`._
+Grundlage: [`protokolle/TP1.md`](protokolle/TP1.md), [`protokolle/TP2.md`](protokolle/TP2.md). Getestet am 16.12.2026, Version `b521ad2`.
 
 ## Kennzahlen
-| Aufgabe | Erfolgsquote (✓) | mit Hilfe (◐) | nicht gelöst (✗) | Ø Zeit | Ø Einfachheit (1–7) |
-|---|---|---|---|---|---|
-| A1 Einrichten | /n | | | | |
-| A2 Kalorienziel | /n | | | | |
-| A3 Mahlzeit festhalten | /n | | | | |
-| A4 Eigenes Rezept | /n | | | | |
-| A5 Einkauf (Zusatz) | /n | | | | |
-| A6 Trainingstag (Zusatz) | /n | | | | |
+n = 2. Bei TP2 wurden nur Erfolg/Misserfolg erhoben (schriftliche Rückmeldung), Zeit und Einfachheit nur bei TP1.
+
+| Aufgabe | Gelöst | Zeit (TP1) | Einfachheit (TP1, 1–7) |
+|---|---|---|---|
+| A1 Einrichten | 2/2 | 2 min | 5 |
+| A2 Kalorienziel Trainingstag | 2/2 | 1 min | 6 |
+| A3 Mittagessen festhalten | 2/2 | 3 min | 4 |
+| A4 Eigenes Rezept | 2/2 | – | 5 |
+| A5 Gemüse für die Woche (Zusatz) | **0/2** | – | 4 |
+| A6 Montag als Trainingstag (Zusatz) | 2/2 | 2 min | 7 |
+
+**Pflichtaufgaben A1–A4: 8 von 8 gelöst (100 %).** Zusatzaufgabe A5 wurde von keiner Testperson gelöst.
 
 ## Issue Map (nach Arbeitsschritt)
-Schweregrad: 0 = kein Problem · 1 = kosmetisch · 2 = klein (tiefe Priorität) · 3 = gross (hohe Priorität) · 4 = Katastrophe
-Entscheid: Ändern (hoch) · Ändern (tief) · Nichts ändern
+Schweregrad nach Nielsen: 0 = kein Problem · 1 = kosmetisch · 2 = klein · 3 = gross · 4 = Katastrophe
 
-| Nr. | Ort (Arbeitsschritt / Screen) | Problem | Ursache (falls bekannt) | Empfehlung | Aufgabe | Schweregrad | Testperson(en) | Entscheid |
+| Nr. | Ort (Arbeitsschritt / Screen) | Problem | Ursache (vermutet) | Empfehlung | Aufgabe | Schweregrad | Testperson(en) | Entscheid |
 |---|---|---|---|---|---|---|---|---|
-| I1 | | | | | | | | |
-| I2 | | | | | | | | |
-| I3 | | | | | | | | |
+| I1 | Navigation unten, Smartphone | Ein Hinweis «powered by Netlify» unten rechts überdeckt die Navigation; der Tab «Einkauf» lässt sich nicht antippen. | Einblendung von Netlify liegt über der App | Einblendung in Netlify deaktivieren; Navigation auf dem Handy prüfen | A5 | 3 | TP1 | Ändern (hoch) |
+| I2 | Einkaufsliste | Die Einkaufsliste wird nicht gefunden bzw. als «noch nicht vorhanden / in Arbeit» wahrgenommen. | Hinweis «Zwischenstand: Artikel abhaken folgt …» auf der Seite; daneben zwei Tabs mit «In Arbeit»; zusätzlich I1 | Einkaufsliste fertigstellen (abhaken), Zwischenstand-Hinweis entfernen, Zugang auch direkt aus «Mein Plan» | A5 | 3 | TP1, TP2 | Ändern (hoch) |
+| I3 | Mein Plan | Nach dem Abhaken «leicht zu viele Daten»; langsamste Pflichtaufgabe (3 min, Einfachheit 4). | Viele Zahlen gleichzeitig (Kalorien, Makros, 4 Karten mit kcal/min/Schwierigkeit) | Übersicht entschlacken, nach dem Abhaken kurz bestätigen (z. B. «+680 kcal») | A3 | 2 | TP1 | Ändern (tief) |
+| I4 | Einkaufsliste (Konzept) | TP1 findet die Einkaufsliste «überflüssig». | Einzelmeinung; Nutzen evtl. erst beim echten Einkauf sichtbar | Weiter beobachten, keine Änderung allein deshalb | A5 | 1 | TP1 | Nichts ändern |
+
+## Neue Anforderungen (Ideen der Testpersonen)
+| Nr. | Anforderung | Quelle | Priorität |
+|---|---|---|---|
+| R1 | **Freie Einträge ausserhalb des Plans:** Kalorien und Protein selbst erfassen (z. B. Proteinshake, Döner unterwegs) | TP2 | hoch – ohne das bleibt «Heute gegessen» unvollständig |
+| R2 | **Spontanes Training erfassen:** zusätzliches Training (z. B. Fussball, Wandern) eintragen, Tagesziel passt sich an | TP2 | mittel |
 
 ## Positive Beobachtungen
--
+- Einrichten, Kalorienziel, Mahlzeit festhalten und Rezept erfassen wurden von beiden ohne Hilfe gelöst («klar und übersichtlich», «schnell zurechtgefunden»).
+- Kalorienziel «interessant und gut zum verfolgen»; Rezept erfassen «benutzerfreundlich».
+- Trainingstage ändern über das Profil: Einfachheit 7, «mega praktisch und guter Überblick».
 
-## Zusammenfassung (2–4 Sätze)
-
+## Zusammenfassung
+Der Hauptworkflow (Einrichten → Plan → Mahlzeit festhalten) und das Erfassen eigener Rezepte funktionieren: Beide Testpersonen haben alle Pflichtaufgaben ohne Hilfe gelöst. Das grösste Problem ist die Einkaufsliste: Sie wurde von niemandem gefunden bzw. für unfertig gehalten, auf dem Handy war sie zusätzlich von einer Netlify-Einblendung verdeckt. Die Testpersonen wünschen sich mehr Flexibilität beim Erfassen (freie Einträge, spontanes Training).
 
 ## Abgeleitete Verbesserungen (priorisiert)
-1.
-2.
-3.
+1. **Navigation auf dem Handy freihalten** (I1) – einfach umzusetzen, blockiert sonst ganze Bereiche.
+2. **Einkaufsliste fertigstellen und auffindbar machen** (I2) – abhakbar, ohne Zwischenstand-Hinweis, Link aus «Mein Plan».
+3. **Freie Einträge** für Kalorien und Protein (R1) – macht die Tagesübersicht realistisch.
+4. **Spontanes Training** erfassen mit angepasstem Tagesziel (R2).
+5. **«Mein Plan» entschlacken** und Rückmeldung nach dem Abhaken (I3).
 
 ## Konzept: auf dem richtigen Weg?
+Ja. Der Kern – persönlicher Plan aus dem Fragebogen, Mahlzeiten abhaken, eigene Rezepte – wurde verstanden und positiv bewertet. Die Rückmeldungen verschieben den Fokus leicht: Neben dem Plan wollen Nutzer:innen auch erfassen, was sie *ausserhalb* des Plans essen und trainieren. Das ergänzt das Konzept, statt es zu ändern.
 
+## Grenzen der Evaluation
+Nur zwei Testpersonen, beide Mitstudierende (nicht zwingend die Zielgruppe Sportler:innen); bei TP2 keine Zeit- und Einfachheitswerte; Feedback Grid und Abschlussinterview wurden nicht ausgefüllt. Die Ergebnisse sind deshalb Hinweise, keine gesicherten Aussagen.

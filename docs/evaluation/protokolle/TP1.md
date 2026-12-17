@@ -1,0 +1,26 @@
+# Protokoll TP1
+
+- **Code Testperson:** TP1 (Mitstudent:in Wirtschaftsinformatik, ZHAW)
+- **Datum:** 16.12.2026, Kleinklasse Prototyping
+- **Version Prototyp:** Commit `b521ad2` (Branch `evaluation-v0.1`), https://fitprep-zeqirdur.netlify.app
+- **Gerät:** Smartphone (siehe Notiz)
+- **Profil:** nicht erhoben
+- **Original:** [`TP1_Protokoll_ausgefuellt.pdf`](TP1_Protokoll_ausgefuellt.pdf) (vom Testleiter ausgefülltes Formular, Seite 3)
+
+Die Einträge sind unverändert aus dem Formular übernommen. Leere Felder wurden nicht erfasst.
+
+## Beobachtungen pro Aufgabe
+| Aufgabe | Erfolg | Zeit | Umwege | Einfachheit (1–7) | Beobachtungen / Zitate |
+|---|---|---|---|---|---|
+| A1 Einrichten | ja | 2 min | – | 5 | – |
+| A2 Kalorienziel Trainingstag | ja | 1 min | keine | 6 | «interessant und gut zum verfolgen» |
+| A3 Mittagessen festhalten | ja | 3 min | – | 4 | «leicht zu viele daten, aber sonst gut zu sehen» |
+| A4 Eigenes Rezept | ja | – | – | 5 | «benutzerfreundlich was mein einfügen kann» |
+| A5 Gemüse für die Woche (Zusatz) | nein | – | – | 4 | «leicht unklar wo es steht, finde überflüssig» |
+| A6 Montag als Trainingstag (Zusatz) | ja | 2 min | – | 7 | «mega praktisch und guter Überblick» |
+
+## Weitere Notizen (wörtlich)
+> alles im ganzen sehr benutzerfreundlich, zeigt klare Überblicke was man einnehmen muss. beim handy wenn man auf Seite zugreift, ist es mühsam auf unten rechts powered by netflify steht und ich nicht auf einkaufsliste klicken kann.
+
+## Feedback Grid / Abschlussinterview
+Nicht ausgefüllt.

@@ -27,7 +27,7 @@ Grundlage für README Kapitel 3.5 «Validate». Vorlage gemäss Übung «Usabili
 ## Stichprobe
 - Mindestens **2 Mitstudierende** (Wirtschaftsinformatik, ZHAW), die den Prototyp vorher nicht kannten.
 - Anonymisiert als **TP1, TP2, …** (keine Namen im Repository).
-- _Nach dem Test ergänzen: Anzahl, kurzes Profil (z. B. treibt Sport ja/nein, kocht selbst ja/nein, nutzt Fitness-/Ernährungs-Apps ja/nein)._
+- **Durchgeführt am 16.12.2026 mit 2 Testpersonen (TP1, TP2).** Profilangaben wurden nicht erhoben.
 
 ## Kennzahlen pro Aufgabe
 | Kennzahl | Erfassung |
